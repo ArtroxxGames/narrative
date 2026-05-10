@@ -1,0 +1,447 @@
+
+<style>
+  * { box-sizing: border-box; }
+  .ex-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem; margin-bottom: 1rem; display: none; }
+  .ex-card.active { display: block; }
+  .ex-badge { display: inline-block; font-size: 11px; font-weight: 500; padding: 3px 9px; border-radius: var(--border-radius-md); margin-bottom: 8px; }
+  .ex-title { font-size: 15px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px; }
+  .ex-sub { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 1rem; }
+  .escena-box { background: var(--color-background-secondary); border-left: 3px solid var(--color-border-secondary); border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0; padding: 0.8rem 1rem; margin-bottom: 1rem; font-size: 13px; color: var(--color-text-primary); line-height: 1.6; }
+  .pregunta-label { font-size: 12px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+  .pregunta-txt { font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 0.8rem; }
+  .opt-btn { display: block; width: 100%; text-align: left; background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 0.6rem 0.85rem; margin-bottom: 0.45rem; font-size: 13px; color: var(--color-text-primary); cursor: pointer; line-height: 1.4; }
+  .opt-btn:hover:not(:disabled) { background: var(--color-background-tertiary); }
+  .opt-btn.correct { background: #EAF3DE; border-color: #639922; color: #3B6D11; font-weight: 500; }
+  .opt-btn.wrong { background: #FCEBEB; border-color: #E24B4A; color: #A32D2D; }
+  .opt-btn.reveal { background: #EAF3DE; border-color: #639922; color: #3B6D11; }
+  .feedback { font-size: 13px; padding: 0.7rem 0.9rem; border-radius: var(--border-radius-md); margin-top: 0.6rem; display: none; line-height: 1.55; }
+  .feedback.show { display: block; }
+  .feedback.ok { background: #EAF3DE; color: #27500A; }
+  .feedback.fail { background: #FCEBEB; color: #791F1F; }
+  .progress-bar { height: 4px; background: var(--color-border-tertiary); border-radius: 99px; margin-bottom: 1rem; overflow: hidden; }
+  .progress-fill { height: 100%; background: #534AB7; border-radius: 99px; transition: width 0.3s; }
+  .nav-row { display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; }
+  .nav-btn { font-size: 13px; padding: 0.4rem 1rem; }
+  .counter-txt { font-size: 12px; color: var(--color-text-secondary); }
+  .score-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 2rem 1.5rem; text-align: center; display: none; }
+  .score-big { font-size: 52px; font-weight: 500; }
+  .multi-q { margin-top: 0.5rem; }
+  .multi-q + .multi-q { margin-top: 1.2rem; border-top: 0.5px solid var(--color-border-tertiary); padding-top: 1.2rem; }
+  .tag-tipo { font-size: 11px; padding: 2px 7px; border-radius: 4px; margin-right: 5px; }
+</style>
+
+<h2 class="sr-only">Ejercicios prácticos de análisis narrativo: identificación de arquetipos, trama vs subtrama, 3 actos y recursos narrativos.</h2>
+
+<div style="padding: 0.5rem 0;">
+  <div class="progress-bar"><div class="progress-fill" id="pbar2" style="width:0%"></div></div>
+  <div class="counter-txt" id="cnt2">Ejercicio 1 de 7</div>
+  <div style="height:0.6rem;"></div>
+
+  <!-- EJ 1: El Rey León - arquetipos -->
+  <div class="ex-card active" id="ex0">
+    <span class="ex-badge" style="background:#EEEDFE;color:#3C3489;">El Rey León</span>
+    <div class="ex-title">Identificá los arquetipos</div>
+    <div class="ex-sub">Leé la descripción de cada personaje y elegí su arquetipo correcto.</div>
+
+    <div class="escena-box">
+      En <em>El Rey León</em>: <strong>Simba</strong> es el príncipe que huye tras la muerte de su padre y debe redescubrir quién es. <strong>Mufasa</strong> le enseña desde pequeño los valores del reino, le entrega sabiduría y muere para que Simba crezca emocionalmente. <strong>Scar</strong> quiere el trono a toda costa, tiene un plan armado y se rodea de las hienas para ejecutarlo. <strong>Timón y Pumba</strong> acompañan a Simba y alivian la tensión con humor. <strong>Zazú</strong> aparece al inicio con información sobre el reino y las reglas que Simba debe seguir.
+    </div>
+
+    <div class="multi-q" id="mq0a">
+      <div class="pregunta-label">Pregunta 1 de 3</div>
+      <div class="pregunta-txt">¿Qué arquetipo cumple Mufasa?</div>
+      <button class="opt-btn" onclick="mAnswer(0,'a',0,1)">A. Aliado</button>
+      <button class="opt-btn" onclick="mAnswer(0,'a',1,1)">B. Mentor</button>
+      <button class="opt-btn" onclick="mAnswer(0,'a',2,1)">C. Heraldo</button>
+      <button class="opt-btn" onclick="mAnswer(0,'a',3,1)">D. Guardián del Umbral</button>
+      <div class="feedback" id="fb0a">Mufasa es el <strong>Mentor</strong> clásico: ayuda al héroe a ponerse en marcha, le entrega información que no podría conseguir de otra forma, y su muerte es clave para la evolución emocional de Simba.</div>
+    </div>
+
+    <div class="multi-q" id="mq0b" style="display:none;">
+      <div class="pregunta-label">Pregunta 2 de 3</div>
+      <div class="pregunta-txt">¿Qué arquetipo cumple Timón y Pumba juntos?</div>
+      <button class="opt-btn" onclick="mAnswer(0,'b',0,0)">A. Aliado (con función de alivio cómico)</button>
+      <button class="opt-btn" onclick="mAnswer(0,'b',1,0)">B. Traidor</button>
+      <button class="opt-btn" onclick="mAnswer(0,'b',2,0)">C. Timador</button>
+      <button class="opt-btn" onclick="mAnswer(0,'b',3,0)">D. Guardián del Umbral</button>
+      <div class="feedback" id="fb0b">Son <strong>Aliados</strong> con función de alivio cómico. El Timador es puro alivio cómico sin ser fiel compañero; ellos sí son compañeros leales de Simba, lo cual los define como Aliados.</div>
+    </div>
+
+    <div class="multi-q" id="mq0c" style="display:none;">
+      <div class="pregunta-label">Pregunta 3 de 3</div>
+      <div class="pregunta-txt">¿Qué arquetipo cumple Zazú?</div>
+      <button class="opt-btn" onclick="mAnswer(0,'c',0,2)">A. Mentor</button>
+      <button class="opt-btn" onclick="mAnswer(0,'c',1,2)">B. Aliado</button>
+      <button class="opt-btn" onclick="mAnswer(0,'c',2,2)">C. Heraldo</button>
+      <button class="opt-btn" onclick="mAnswer(0,'c',3,2)">D. Secuaz</button>
+      <div class="feedback" id="fb0c">Zazú es el <strong>Heraldo</strong>: su función es aportar información al héroe. Le explica a Simba las reglas del reino y las obligaciones que vienen con ser príncipe.</div>
+    </div>
+
+    <div class="nav-row">
+      <span></span>
+      <button class="nav-btn" id="next0" onclick="goNext2(1)" style="display:none;">Siguiente ejercicio →</button>
+    </div>
+  </div>
+
+  <!-- EJ 2: Trama vs Subtrama - caso inventado -->
+  <div class="ex-card" id="ex1">
+    <span class="ex-badge" style="background:#E1F5EE;color:#0F6E56;">Caso inventado</span>
+    <div class="ex-title">¿Trama o subtrama?</div>
+    <div class="ex-sub">Leé el resumen y determiná qué es trama y qué es subtrama.</div>
+
+    <div class="escena-box">
+      <strong>Historia:</strong> Valentina es una chef que quiere abrir su propio restaurante en Buenos Aires, pero el banco le niega el préstamo. Mientras lucha por conseguir financiamiento, su sous-chef Marco —que trabaja con ella hace 10 años— descubre que su esposa lo está engañando y cae en una depresión que afecta su rendimiento en la cocina. Valentina termina consiguiendo el dinero de un inversor privado y abre el restaurante. Marco, por su parte, decide divorciarse y retomar su pasión por la repostería, abriendo su propia sección de postres dentro del restaurante de Valentina.
+    </div>
+
+    <div class="multi-q" id="mq1a">
+      <div class="pregunta-label">Pregunta 1 de 2</div>
+      <div class="pregunta-txt">¿Cuál es la TRAMA principal de esta historia?</div>
+      <button class="opt-btn" onclick="mAnswer(1,'a',0,1)">A. Marco descubre la infidelidad y cae en depresión</button>
+      <button class="opt-btn" onclick="mAnswer(1,'a',1,1)">B. Valentina lucha por abrir su restaurante consiguiendo financiamiento</button>
+      <button class="opt-btn" onclick="mAnswer(1,'a',2,1)">C. Marco se divorcia y abre la sección de postres</button>
+      <button class="opt-btn" onclick="mAnswer(1,'a',3,1)">D. El banco le niega el préstamo a Marco</button>
+      <div class="feedback" id="fb1a">La trama es el eje central: <strong>Valentina y su deseo de abrir el restaurante</strong>. Tiene introducción (quiere abrir), conflicto (le niegan el préstamo) y resolución (consigue el inversor y abre). Todo lo demás gira alrededor de eso.</div>
+    </div>
+
+    <div class="multi-q" id="mq1b" style="display:none;">
+      <div class="pregunta-label">Pregunta 2 de 2</div>
+      <div class="pregunta-txt">¿Por qué la historia de Marco ES una subtrama y no simplemente "parte de la trama"?</div>
+      <button class="opt-btn" onclick="mAnswer(1,'b',0,2)">A. Porque Marco es un personaje secundario sin importancia</button>
+      <button class="opt-btn" onclick="mAnswer(1,'b',1,2)">B. Porque ocurre en otro lugar geográfico</button>
+      <button class="opt-btn" onclick="mAnswer(1,'b',2,2)">C. Porque tiene su propio conflicto (infidelidad), desarrollo (depresión) y resolución (divorcio + repostería), pero no es el eje central</button>
+      <button class="opt-btn" onclick="mAnswer(1,'b',3,2)">D. Porque no se relaciona en ningún momento con Valentina</button>
+      <div class="feedback" id="fb1b">La subtrama tiene su propio desarrollo, conflicto y resolución independientes, pero funciona como segundo foco. Marco además se conecta con la trama principal al final (su sección de postres está dentro del restaurante de Valentina).</div>
+    </div>
+
+    <div class="nav-row">
+      <span></span>
+      <button class="nav-btn" id="next1" onclick="goNext2(2)" style="display:none;">Siguiente ejercicio →</button>
+    </div>
+  </div>
+
+  <!-- EJ 3: Los 3 actos - Toy Story -->
+  <div class="ex-card" id="ex2">
+    <span class="ex-badge" style="background:#FAEEDA;color:#854F0B;">Toy Story</span>
+    <div class="ex-title">Identificá los 3 actos y sus puntos de giro</div>
+    <div class="ex-sub">Cada fragmento corresponde a un momento específico de la estructura narrativa. Identificalo.</div>
+
+    <div class="multi-q" id="mq2a">
+      <div class="escena-box">"Andy recibe a Buzz Lightyear de regalo de cumpleaños. Woody, que siempre fue el juguete favorito, siente que pierde su lugar. Buzz llega creyendo que es un guardián espacial real, no un juguete."</div>
+      <div class="pregunta-label">Pregunta 1 de 3</div>
+      <div class="pregunta-txt">¿A qué parte del Acto 1 (Planteamiento) corresponde este fragmento?</div>
+      <button class="opt-btn" onclick="mAnswer(2,'a',0,2)">A. Falso Final</button>
+      <button class="opt-btn" onclick="mAnswer(2,'a',1,2)">B. Punto de Giro 2</button>
+      <button class="opt-btn" onclick="mAnswer(2,'a',2,2)">C. Tensión + presentación de personajes + detonante del deseo</button>
+      <button class="opt-btn" onclick="mAnswer(2,'a',3,2)">D. Resolución del conflicto</button>
+      <div class="feedback" id="fb2a">Es el <strong>Planteamiento</strong> clásico: se presenta el entorno (cuarto de Andy), los personajes (Woody, Buzz, Andy) y el detonante del deseo de Woody: recuperar su lugar como juguete favorito.</div>
+    </div>
+
+    <div class="multi-q" id="mq2b" style="display:none;">
+      <div class="escena-box">"Woody y Buzz terminan perdidos en la ciudad, lejos de Andy. Woody acepta que necesita trabajar con Buzz para volver a casa antes de que Andy se mude."</div>
+      <div class="pregunta-label">Pregunta 2 de 3</div>
+      <div class="pregunta-txt">¿A qué momento corresponde esto dentro de la estructura?</div>
+      <button class="opt-btn" onclick="mAnswer(2,'b',0,1)">A. Punto de Giro 1 — el protagonista decide enfrentarse al conflicto</button>
+      <button class="opt-btn" onclick="mAnswer(2,'b',1,1)">B. Planteamiento — presentación del entorno</button>
+      <button class="opt-btn" onclick="mAnswer(2,'b',2,1)">C. Desenlace — resolución del conflicto</button>
+      <button class="opt-btn" onclick="mAnswer(2,'b',3,1)">D. Falso Final</button>
+      <div class="feedback" id="fb2b">Es el <strong>Punto de Giro 1</strong>: Woody decide enfrentarse al conflicto (volver con Andy) y para eso debe aliarse con Buzz, su rival. Es el momento que activa toda la acción del Nudo.</div>
+    </div>
+
+    <div class="multi-q" id="mq2c" style="display:none;">
+      <div class="escena-box">"Woody logra encender el cohete pegado en la espalda de Buzz en pleno vuelo. Ambos caen dentro del auto de la familia de Andy en movimiento. Buzz y Woody llegan a tiempo y son los juguetes favoritos de Andy."</div>
+      <div class="pregunta-label">Pregunta 3 de 3</div>
+      <div class="pregunta-txt">¿A qué parte de los 3 actos corresponde este fragmento?</div>
+      <button class="opt-btn" onclick="mAnswer(2,'c',0,3)">A. Falso Final dentro del Nudo</button>
+      <button class="opt-btn" onclick="mAnswer(2,'c',1,3)">B. Punto de Giro 1</button>
+      <button class="opt-btn" onclick="mAnswer(2,'c',2,3)">C. Planteamiento — tensión inicial</button>
+      <button class="opt-btn" onclick="mAnswer(2,'c',3,3)">D. Desenlace — resolución del conflicto y cierre de subtrama</button>
+      <div class="feedback" id="fb2c">Es el <strong>Desenlace</strong>: el héroe enfrenta el conflicto definitivamente (volver a tiempo) y la subtrama (la rivalidad Woody-Buzz) también se cierra con ellos convirtiéndose en amigos.</div>
+    </div>
+
+    <div class="nav-row">
+      <span></span>
+      <button class="nav-btn" id="next2" onclick="goNext2(3)" style="display:none;">Siguiente ejercicio →</button>
+    </div>
+  </div>
+
+  <!-- EJ 4: Recursos narrativos - caso inventado -->
+  <div class="ex-card" id="ex3">
+    <span class="ex-badge" style="background:#FCEBEB;color:#A32D2D;">Recursos narrativos</span>
+    <div class="ex-title">Identificá el recurso narrativo</div>
+    <div class="ex-sub">Leé cada escena e identificá el recurso utilizado.</div>
+
+    <div class="multi-q" id="mq3a">
+      <div class="escena-box">
+        <strong>Escena A:</strong> Al inicio de la película, un detective le muestra a su aprendiz cómo usar su vieja pistola de repuesto que guarda en el cajón. "Nunca se sabe cuándo la vas a necesitar", le dice. Al final, cuando el detective está desarmado y a punto de morir, el aprendiz saca esa misma pistola y lo salva.
+      </div>
+      <div class="pregunta-label">Pregunta 1 de 3</div>
+      <div class="pregunta-txt">¿Qué recurso narrativo se usa en la Escena A?</div>
+      <button class="opt-btn" onclick="mAnswer(3,'a',0,0)">A. Anticipación narrativa</button>
+      <button class="opt-btn" onclick="mAnswer(3,'a',1,0)">B. Deus Ex Machina</button>
+      <button class="opt-btn" onclick="mAnswer(3,'a',2,0)">C. Sorpresa</button>
+      <button class="opt-btn" onclick="mAnswer(3,'a',3,0)">D. Contraste por oposición</button>
+      <div class="feedback" id="fb3a"><strong>Anticipación narrativa</strong>: la pistola fue "plantada" desde el inicio. Cuando aparece en la resolución, el espectador la reconoce y la acepta como válida. Si la pistola no hubiera sido mencionada antes, sería un Deus Ex Machina.</div>
+    </div>
+
+    <div class="multi-q" id="mq3b" style="display:none;">
+      <div class="escena-box">
+        <strong>Escena B:</strong> Un estudiante lleva semanas preparando una presentación enorme. La noche anterior estudia hasta las 4am convencido de que le irá bien. Al día siguiente, el profesor cancela la presentación porque se enfermó.
+      </div>
+      <div class="pregunta-label">Pregunta 2 de 3</div>
+      <div class="pregunta-txt">¿Qué recurso narrativo describe mejor esta escena?</div>
+      <button class="opt-btn" onclick="mAnswer(3,'b',0,2)">A. Callback</button>
+      <button class="opt-btn" onclick="mAnswer(3,'b',1,2)">B. Suspenso y sorpresa</button>
+      <button class="opt-btn" onclick="mAnswer(3,'b',2,2)">C. Anticipación por contraste (proceso positivo → resultado negativo)</button>
+      <button class="opt-btn" onclick="mAnswer(3,'b',3,2)">D. Contraste por oposición</button>
+      <div class="feedback" id="fb3b"><strong>Anticipación por contraste</strong>: todo el proceso emocional era positivo (preparación, confianza, esfuerzo) pero el resultado final es negativo (la presentación se cancela). El contraste entre expectativa y resultado genera el efecto dramático.</div>
+    </div>
+
+    <div class="multi-q" id="mq3c" style="display:none;">
+      <div class="escena-box">
+        <strong>Escena C:</strong> En el primer acto, una abuela le enseña a su nieta a hacer el nudo marinero que aprendió de su difunto esposo. Veinte años después, adulta y sola en un bote a la deriva en medio del océano, la nieta recuerda ese momento y usa el nudo para asegurar una improvisada vela y llegar a la orilla.
+      </div>
+      <div class="pregunta-label">Pregunta 3 de 3</div>
+      <div class="pregunta-txt">¿Qué recurso narrativo se usa en la Escena C?</div>
+      <button class="opt-btn" onclick="mAnswer(3,'c',0,1)">A. Deus Ex Machina</button>
+      <button class="opt-btn" onclick="mAnswer(3,'c',1,1)">B. Callback</button>
+      <button class="opt-btn" onclick="mAnswer(3,'c',2,1)">C. Sorpresa</button>
+      <button class="opt-btn" onclick="mAnswer(3,'c',3,1)">D. Suspenso</button>
+      <div class="feedback" id="fb3c"><strong>Callback</strong>: el nudo marinero ocurrió antes en un contexto cotidiano y emotivo (abuela-nieta). Cuando reaparece 20 años después en una situación de crisis, tiene un impacto emocional mucho mayor porque el espectador lo reconoce.</div>
+    </div>
+
+    <div class="nav-row">
+      <span></span>
+      <button class="nav-btn" id="next3" onclick="goNext2(4)" style="display:none;">Siguiente ejercicio →</button>
+    </div>
+  </div>
+
+  <!-- EJ 5: Caso mixto - historia inventada completa -->
+  <div class="ex-card" id="ex4">
+    <span class="ex-badge" style="background:#E6F1FB;color:#185FA5;">Análisis completo</span>
+    <div class="ex-title">Analizá esta historia completa</div>
+    <div class="ex-sub">Caso tipo examen: una historia inventada donde tenés que identificar todo.</div>
+
+    <div class="escena-box">
+      <strong>Historia: "El último vuelo"</strong><br><br>
+      Ramón es un piloto comercial de 58 años al que le diagnostican una enfermedad que le impedirá volar en 6 meses. Su único sueño antes de retirarse es completar la ruta transatlántica que su padre piloteó el día que murió en un accidente aéreo hace 30 años. La aerolínea le niega el permiso por razones médicas.<br><br>
+      Su copiloto Sofía —joven, ambiciosa, que lo admira en secreto— decide ayudarlo a falsificar los certificados médicos para que Ramón pueda hacer ese vuelo. Durante los preparativos, el jefe de operaciones Diego sospecha algo y amenaza con reportarlos. Al mismo tiempo, Sofía comienza a dudar si está haciendo lo correcto.<br><br>
+      Ramón finalmente completa la ruta. En el momento del aterrizaje, escucha por radio el mismo código que su padre usó en su último vuelo. Comprende que completó el círculo. Diego, conmovido al enterarse de toda la historia, decide no reportarlos. Sofía pide un traslado a otra ruta, sintiendo que ya cumplió su propósito.
+    </div>
+
+    <div class="multi-q" id="mq4a">
+      <div class="pregunta-label">Pregunta 1 de 4</div>
+      <div class="pregunta-txt">¿Cuál es el TEMA central de esta historia?</div>
+      <button class="opt-btn" onclick="mAnswer(4,'a',0,2)">A. La traición dentro de las instituciones</button>
+      <button class="opt-btn" onclick="mAnswer(4,'a',1,2)">B. La amistad entre personas de distintas generaciones</button>
+      <button class="opt-btn" onclick="mAnswer(4,'a',2,2)">C. La redención, el cierre emocional y honrar el legado familiar</button>
+      <button class="opt-btn" onclick="mAnswer(4,'a',3,2)">D. La ambición profesional de un piloto</button>
+      <div class="feedback" id="fb4a">El tema es la idea profunda que unifica toda la historia. Aquí todo gira alrededor de <strong>la necesidad de cerrar un ciclo emocional y honrar el legado del padre</strong>. La enfermedad, la ruta, el código de radio, todo apunta a eso.</div>
+    </div>
+
+    <div class="multi-q" id="mq4b" style="display:none;">
+      <div class="pregunta-label">Pregunta 2 de 4</div>
+      <div class="pregunta-txt">¿Qué arquetipo cumple Sofía en esta historia?</div>
+      <button class="opt-btn" onclick="mAnswer(4,'b',0,0)">A. Aliado — acompaña al héroe y lo ayuda a cumplir su objetivo</button>
+      <button class="opt-btn" onclick="mAnswer(4,'b',1,0)">B. Mentor — le enseña valores y muere para que Ramón crezca</button>
+      <button class="opt-btn" onclick="mAnswer(4,'b',2,0)">C. Traidor — cambia de bando en el clímax</button>
+      <button class="opt-btn" onclick="mAnswer(4,'b',3,0)">D. Inocente — sufre las consecuencias injustamente</button>
+      <div class="feedback" id="fb4b">Sofía es el <strong>Aliado</strong>: es fiel compañera del héroe y lo ayuda a lograr su objetivo. Que dude no la convierte en traidora; su lealtad final hacia Ramón la define como Aliado.</div>
+    </div>
+
+    <div class="multi-q" id="mq4c" style="display:none;">
+      <div class="pregunta-label">Pregunta 3 de 4</div>
+      <div class="pregunta-txt">El código de radio que Ramón escucha al aterrizar (el mismo que usó su padre hace 30 años), ¿qué recurso narrativo representa?</div>
+      <button class="opt-btn" onclick="mAnswer(4,'c',0,3)">A. Deus Ex Machina — aparece sin haber sido anticipado</button>
+      <button class="opt-btn" onclick="mAnswer(4,'c',1,3)">B. Sorpresa — un evento repentino e inesperado</button>
+      <button class="opt-btn" onclick="mAnswer(4,'c',2,3)">C. Anticipación por contraste</button>
+      <button class="opt-btn" onclick="mAnswer(4,'c',3,3)">D. Callback — el código fue establecido antes (muerte del padre hace 30 años) y reaparece en un contexto diferente con mayor peso emocional</button>
+      <div class="feedback" id="fb4c"><strong>Callback</strong>: el código de radio fue "plantado" al mencionar la historia del padre al inicio. Cuando reaparece en el aterrizaje final, el espectador lo reconoce y tiene un impacto emocional enorme porque conecta el pasado con el presente.</div>
+    </div>
+
+    <div class="multi-q" id="mq4d" style="display:none;">
+      <div class="pregunta-label">Pregunta 4 de 4</div>
+      <div class="pregunta-txt">¿Qué momento de la historia funciona como "Falso Final"?</div>
+      <button class="opt-btn" onclick="mAnswer(4,'d',0,1)">A. Cuando la aerolínea le niega el permiso médico a Ramón</button>
+      <button class="opt-btn" onclick="mAnswer(4,'d',1,1)">B. Cuando Diego los descubre y amenaza con reportarlos, poniendo en riesgo todo el plan</button>
+      <button class="opt-btn" onclick="mAnswer(4,'d',2,1)">C. Cuando Sofía pide el traslado al final</button>
+      <button class="opt-btn" onclick="mAnswer(4,'d',3,1)">D. Cuando Ramón recibe el diagnóstico médico</button>
+      <div class="feedback" id="fb4d">El <strong>Falso Final</strong> es cuando Diego los amenaza con reportarlos: Ramón está a punto de conseguir su objetivo (el vuelo) pero parece que todo va a derrumbarse. Genera alta tensión emocional antes de la resolución definitiva.</div>
+    </div>
+
+    <div class="nav-row">
+      <span></span>
+      <button class="nav-btn" id="next4" onclick="goNext2(5)" style="display:none;">Siguiente ejercicio →</button>
+    </div>
+  </div>
+
+  <!-- EJ 6: Deus Ex Machina vs Anticipación - ¿cuál es cuál? -->
+  <div class="ex-card" id="ex5">
+    <span class="ex-badge" style="background:#FCEBEB;color:#A32D2D;">¿Deus Ex Machina o Anticipación?</span>
+    <div class="ex-title">El más difícil de distinguir</div>
+    <div class="ex-sub">La diferencia entre estos dos recursos es sutil. Leé con atención.</div>
+
+    <div class="multi-q" id="mq5a">
+      <div class="escena-box">
+        <strong>Historia A:</strong> Un alpinista está a punto de caer al vacío. De repente, un helicóptero del ejército aparece y lo rescata. Nunca antes se mencionó al ejército, ni había señales de que operaran en esa zona.
+      </div>
+      <div class="pregunta-label">Pregunta 1 de 2</div>
+      <div class="pregunta-txt">¿La aparición del helicóptero es Anticipación narrativa o Deus Ex Machina?</div>
+      <button class="opt-btn" onclick="mAnswer(5,'a',0,1)">A. Anticipación narrativa — el helicóptero resuelve la situación de forma orgánica</button>
+      <button class="opt-btn" onclick="mAnswer(5,'a',1,1)">B. Deus Ex Machina — aparece sin ninguna preparación previa, destruye el clímax</button>
+      <button class="opt-btn" onclick="mAnswer(5,'a',2,1)">C. Callback — el helicóptero fue mencionado antes</button>
+      <button class="opt-btn" onclick="mAnswer(5,'a',3,1)">D. Contraste por oposición</button>
+      <div class="feedback" id="fb5a"><strong>Deus Ex Machina</strong>: el helicóptero aparece de la nada sin haber sido anticipado. Para ser válido, debería haberse mencionado antes: que el alpinista pidió ayuda por radio, que el ejército patrulla esa zona, etc. Sin eso, es un recurso inválido.</div>
+    </div>
+
+    <div class="multi-q" id="mq5b" style="display:none;">
+      <div class="escena-box">
+        <strong>Historia B:</strong> Al inicio del film, vemos a la alpinista activar su baliza de emergencia satelital "por si acaso" antes de salir. Al final, cuando está a punto de caer, escuchamos el sonido de un helicóptero de rescate que respondió a la señal de la baliza.
+      </div>
+      <div class="pregunta-label">Pregunta 2 de 2</div>
+      <div class="pregunta-txt">¿Ahora el helicóptero es Anticipación narrativa o Deus Ex Machina?</div>
+      <button class="opt-btn" onclick="mAnswer(5,'b',0,0)">A. Anticipación narrativa — la baliza fue plantada antes y el rescate tiene sentido</button>
+      <button class="opt-btn" onclick="mAnswer(5,'b',1,0)">B. Deus Ex Machina — igual aparece sin justificación</button>
+      <button class="opt-btn" onclick="mAnswer(5,'b',2,0)">C. Callback</button>
+      <button class="opt-btn" onclick="mAnswer(5,'b',3,0)">D. Sorpresa</button>
+      <div class="feedback" id="fb5b"><strong>Anticipación narrativa</strong>: la baliza fue "plantada" al inicio. El espectador la vio, y cuando el helicóptero llega, la resolución es creíble y satisfactoria. Esa es exactamente la diferencia: el indicio previo convierte un Deus Ex Machina en buena narrativa.</div>
+    </div>
+
+    <div class="nav-row">
+      <span></span>
+      <button class="nav-btn" id="next5" onclick="goNext2(6)" style="display:none;">Siguiente ejercicio →</button>
+    </div>
+  </div>
+
+  <!-- EJ 7: Conflicto - tipo de conflicto -->
+  <div class="ex-card" id="ex6">
+    <span class="ex-badge" style="background:#E1F5EE;color:#0F6E56;">Tipos de conflicto</span>
+    <div class="ex-title">Identificá el tipo de conflicto</div>
+    <div class="ex-sub">Recordá: los conflictos pueden ser Personaje vs algo / Deseo vs obstáculo / Decisión vs consecuencia.</div>
+
+    <div class="multi-q" id="mq6a">
+      <div class="escena-box">
+        <strong>Caso A:</strong> Elena quiere salvar a su hermano enfermo, pero para pagar el tratamiento necesita dinero que no tiene. Decide robar en el trabajo sin que nadie se entere. La consecuencia es que la descubren y la despiden, quedando en una situación peor que antes.
+      </div>
+      <div class="pregunta-label">Pregunta 1 de 2</div>
+      <div class="pregunta-txt">¿Qué tipo de conflicto predomina en el Caso A?</div>
+      <button class="opt-btn" onclick="mAnswer(6,'a',0,2)">A. Personaje vs algo (vs la sociedad)</button>
+      <button class="opt-btn" onclick="mAnswer(6,'a',1,2)">B. Deseo vs obstáculo</button>
+      <button class="opt-btn" onclick="mAnswer(6,'a',2,2)">C. Decisión vs consecuencia</button>
+      <button class="opt-btn" onclick="mAnswer(6,'a',3,2)">D. No hay conflicto claro</button>
+      <div class="feedback" id="fb6a"><strong>Decisión vs consecuencia</strong>: Elena toma una decisión (robar) y esa decisión genera una consecuencia directa (la despiden). La historia gira alrededor del peso de esa elección y lo que desencadena.</div>
+    </div>
+
+    <div class="multi-q" id="mq6b" style="display:none;">
+      <div class="escena-box">
+        <strong>Caso B:</strong> Un joven quiere ser músico profesional, pero su familia insiste en que estudie medicina. No tiene dinero propio, vive con sus padres y depende de ellos para pagar sus estudios.
+      </div>
+      <div class="pregunta-label">Pregunta 2 de 2</div>
+      <div class="pregunta-txt">¿Qué tipo de conflicto predomina en el Caso B?</div>
+      <button class="opt-btn" onclick="mAnswer(6,'b',0,1)">A. Decisión vs consecuencia</button>
+      <button class="opt-btn" onclick="mAnswer(6,'b',1,1)">B. Deseo vs obstáculo</button>
+      <button class="opt-btn" onclick="mAnswer(6,'b',2,1)">C. Personaje vs naturaleza</button>
+      <button class="opt-btn" onclick="mAnswer(6,'b',3,1)">D. No hay conflicto</button>
+      <div class="feedback" id="fb6b"><strong>Deseo vs obstáculo</strong>: el joven tiene un deseo claro (ser músico) y hay un obstáculo concreto que se lo impide (la familia + la dependencia económica). El motor de la historia es ese choque entre lo que quiere y lo que le bloquea el camino.</div>
+    </div>
+
+    <div class="nav-row">
+      <span></span>
+      <button class="nav-btn" id="next6" onclick="showFinal()" style="display:none;">Ver resultado final →</button>
+    </div>
+  </div>
+
+  <!-- Score final -->
+  <div class="score-card" id="score-final">
+    <div class="score-big" id="score-num2" style="color:#534AB7;"></div>
+    <div class="score-label">respuestas correctas de 17 preguntas</div>
+    <div class="score-msg" id="score-msg2" style="margin-bottom:1.5rem;"></div>
+    <button onclick="sendPrompt('Analizá la película Coco (Pixar) aplicando los 3 actos, identificando arquetipos de personajes, el tema central y al menos un recurso narrativo')" style="margin-bottom: 8px; display:block; width:100%;">Practicar con Coco (Pixar) ↗</button>
+    <button onclick="sendPrompt('Dame un nuevo ejercicio práctico de narrativa para videojuegos con una historia inventada más difícil')" style="display:block; width:100%;">Quiero un ejercicio más difícil ↗</button>
+  </div>
+</div>
+
+<script>
+var scores = {};
+var subAnswered = {};
+var totalCorrect = 0;
+var totalQ = 17;
+
+var exFlow = {
+  0: { parts: ['a','b','c'], next: 'next0' },
+  1: { parts: ['a','b'], next: 'next1' },
+  2: { parts: ['a','b','c'], next: 'next2' },
+  3: { parts: ['a','b','c'], next: 'next3' },
+  4: { parts: ['a','b','c','d'], next: 'next4' },
+  5: { parts: ['a','b'], next: 'next5' },
+  6: { parts: ['a','b'], next: 'next6' }
+};
+
+function mAnswer(ex, part, opt, correct) {
+  var key = ex + '_' + part;
+  if (subAnswered[key]) return;
+  subAnswered[key] = true;
+
+  var container = document.getElementById('mq' + ex + part);
+  var btns = container.querySelectorAll('.opt-btn');
+  var fb = document.getElementById('fb' + ex + part);
+
+  btns.forEach(function(b) { b.disabled = true; });
+
+  var isCorrect = (opt === correct);
+  if (isCorrect) {
+    btns[opt].classList.add('correct');
+    fb.classList.add('ok', 'show');
+    fb.innerHTML = '✓ Correcto. ' + fb.innerHTML;
+    totalCorrect++;
+  } else {
+    btns[opt].classList.add('wrong');
+    btns[correct].classList.add('reveal');
+    fb.classList.add('fail', 'show');
+    fb.innerHTML = '✗ Incorrecto. ' + fb.innerHTML;
+  }
+
+  var flow = exFlow[ex];
+  var idx = flow.parts.indexOf(part);
+  var nextPart = flow.parts[idx + 1];
+
+  if (nextPart) {
+    setTimeout(function() {
+      var nextContainer = document.getElementById('mq' + ex + nextPart);
+      if (nextContainer) nextContainer.style.display = 'block';
+    }, 300);
+  } else {
+    document.getElementById(flow.next).style.display = 'inline-block';
+  }
+
+  updateProg();
+}
+
+function updateProg() {
+  var done = Object.keys(subAnswered).length;
+  document.getElementById('pbar2').style.width = Math.round(done / totalQ * 100) + '%';
+}
+
+function goNext2(next) {
+  var prev = next - 1;
+  document.getElementById('ex' + prev).classList.remove('active');
+  document.getElementById('ex' + next).classList.add('active');
+  document.getElementById('cnt2').textContent = 'Ejercicio ' + (next + 1) + ' de 7';
+}
+
+function showFinal() {
+  document.getElementById('ex6').classList.remove('active');
+  var card = document.getElementById('score-final');
+  card.style.display = 'block';
+  document.getElementById('score-num2').textContent = totalCorrect + '/' + totalQ;
+  var pct = totalCorrect / totalQ;
+  var msgs = [
+    'Seguí practicando con los ejercicios, ¡vas bien encaminado!',
+    '¡Muy bien! Tenés buena comprensión de los conceptos. Repasá los que te costaron.',
+    '¡Excelente! Dominás el análisis narrativo. Estás listo para el examen.'
+  ];
+  var colors = ['#A32D2D','#854F0B','#27500A'];
+  var idx = pct < 0.6 ? 0 : pct < 0.85 ? 1 : 2;
+  document.getElementById('score-msg2').textContent = msgs[idx];
+  document.getElementById('score-num2').style.color = colors[idx];
+}
+</script>

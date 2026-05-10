@@ -1,0 +1,234 @@
+
+<style>
+  .q-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem; margin-bottom: 1rem; display: none; }
+  .q-card.active { display: block; }
+  .q-num { font-size: 11px; color: var(--color-text-secondary); margin-bottom: 6px; }
+  .q-text { font-size: 15px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 1.1rem; line-height: 1.5; }
+  .opt-btn { display: block; width: 100%; text-align: left; background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 0.65rem 0.9rem; margin-bottom: 0.5rem; font-size: 13px; color: var(--color-text-primary); cursor: pointer; transition: background 0.15s; }
+  .opt-btn:hover:not(:disabled) { background: var(--color-background-tertiary); }
+  .opt-btn.correct { background: #EAF3DE; border-color: #639922; color: #3B6D11; font-weight: 500; }
+  .opt-btn.wrong { background: #FCEBEB; border-color: #E24B4A; color: #A32D2D; }
+  .opt-btn.reveal { background: #EAF3DE; border-color: #639922; color: #3B6D11; }
+  .feedback { font-size: 13px; padding: 0.6rem 0.9rem; border-radius: var(--border-radius-md); margin-top: 0.6rem; display: none; line-height: 1.5; }
+  .feedback.show { display: block; }
+  .feedback.ok { background: #EAF3DE; color: #3B6D11; }
+  .feedback.fail { background: #FCEBEB; color: #A32D2D; }
+  .progress-bar { height: 4px; background: var(--color-border-tertiary); border-radius: 99px; margin-bottom: 1.2rem; overflow: hidden; }
+  .progress-fill { height: 100%; background: #1D9E75; border-radius: 99px; transition: width 0.3s; }
+  .nav-row { display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; }
+  .nav-btn { font-size: 13px; padding: 0.4rem 1rem; }
+  .score-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 2rem; text-align: center; display: none; }
+  .score-big { font-size: 48px; font-weight: 500; }
+  .score-label { font-size: 14px; color: var(--color-text-secondary); margin-bottom: 1rem; }
+  .score-msg { font-size: 14px; color: var(--color-text-secondary); margin-bottom: 1.5rem; }
+</style>
+
+<h2 class="sr-only">Quiz interactivo de 10 preguntas sobre narrativa en videojuegos, arquetipos, los 3 actos y recursos narrativos.</h2>
+
+<div style="padding: 0.5rem 0;">
+  <div class="progress-bar"><div class="progress-fill" id="pbar" style="width:0%"></div></div>
+  <div id="q-counter" style="font-size:12px;color:var(--color-text-secondary);margin-bottom:0.8rem;"></div>
+
+  <!-- Q1 -->
+  <div class="q-card active" id="q0">
+    <div class="q-num">Pregunta 1 de 10</div>
+    <div class="q-text">¿Cuál de los siguientes NO es un componente del Diseño Narrativo de un videojuego?</div>
+    <button class="opt-btn" onclick="answer(0,0,1)">A. Historia (cómo se cuenta)</button>
+    <button class="opt-btn" onclick="answer(0,1,1)">B. Motor gráfico (cómo se renderiza)</button>
+    <button class="opt-btn" onclick="answer(0,2,1)">C. Interfaz de Usuario (cómo interactúa)</button>
+    <button class="opt-btn" onclick="answer(0,3,1)">D. Experiencia de Usuario (cómo interactúa)</button>
+    <div class="feedback" id="fb0">El motor gráfico no forma parte del diseño narrativo. Los 4 componentes son: Historia, Diseño de Nivel, UI y UX.</div>
+    <div class="nav-row"><span></span><button class="nav-btn" id="next0" onclick="goNext(1)" style="display:none;">Siguiente →</button></div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-card" id="q1">
+    <div class="q-num">Pregunta 2 de 10</div>
+    <div class="q-text">La TRAMA de una historia es:</div>
+    <button class="opt-btn" onclick="answer(1,0,2)">A. El concepto abstracto que la obra explora (amistad, traición, amor)</button>
+    <button class="opt-btn" onclick="answer(1,1,2)">B. Una historia paralela que amplía la principal</button>
+    <button class="opt-btn" onclick="answer(1,2,2)">C. El esqueleto de la historia: eventos que generan conflicto, desarrollo y resolución</button>
+    <button class="opt-btn" onclick="answer(1,3,2)">D. El conjunto de todos los personajes y entornos</button>
+    <div class="feedback" id="fb1">La trama es el esqueleto de la historia. El tema es el concepto abstracto, la subtrama es la historia paralela, y la historia es el conjunto total.</div>
+    <div class="nav-row"><span></span><button class="nav-btn" id="next1" onclick="goNext(2)" style="display:none;">Siguiente →</button></div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-card" id="q2">
+    <div class="q-num">Pregunta 3 de 10</div>
+    <div class="q-text">¿Cuál es la diferencia clave entre trama y subtrama?</div>
+    <button class="opt-btn" onclick="answer(2,0,1)">A. La subtrama ocurre antes que la trama principal</button>
+    <button class="opt-btn" onclick="answer(2,1,1)">B. La subtrama amplía la trama sin ser el eje central, y funciona como segundo foco</button>
+    <button class="opt-btn" onclick="answer(2,2,1)">C. La trama y la subtrama son lo mismo pero con personajes diferentes</button>
+    <button class="opt-btn" onclick="answer(2,3,1)">D. La subtrama no tiene conflicto propio</button>
+    <div class="feedback" id="fb2">La subtrama tiene su propio desarrollo, conflicto y resolución, pero funciona como segundo foco sin ser el eje central de la historia.</div>
+    <div class="nav-row"><span></span><button class="nav-btn" id="next2" onclick="goNext(3)" style="display:none;">Siguiente →</button></div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-card" id="q3">
+    <div class="q-num">Pregunta 4 de 10</div>
+    <div class="q-text">Sobre el arquetipo del Antagonista, ¿cuál afirmación es CORRECTA?</div>
+    <button class="opt-btn" onclick="answer(3,0,0)">A. El villano se ve a sí mismo como el héroe de la historia y cree estar en lo correcto</button>
+    <button class="opt-btn" onclick="answer(3,1,0)">B. El antagonista siempre tiene una evolución a lo largo de la historia</button>
+    <button class="opt-btn" onclick="answer(3,2,0)">C. El antagonista debe ser imposible de vencer para el héroe</button>
+    <button class="opt-btn" onclick="answer(3,3,0)">D. El antagonista no necesita tener motivaciones propias</button>
+    <div class="feedback" id="fb3">Un villano bien construido nunca se ve a sí mismo como el malo. Cree que tiene razón y que sus acciones son justas. Además, puede o no tener evolución (no es obligatorio).</div>
+    <div class="nav-row"><span></span><button class="nav-btn" id="next3" onclick="goNext(4)" style="display:none;">Siguiente →</button></div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="q-card" id="q4">
+    <div class="q-num">Pregunta 5 de 10</div>
+    <div class="q-text">¿Qué arquetipo describe a alguien que puede cambiar de bando en cualquier momento y cuyas intenciones no son claras?</div>
+    <button class="opt-btn" onclick="answer(4,0,2)">A. El Guardián del Umbral</button>
+    <button class="opt-btn" onclick="answer(4,1,2)">B. El Timador</button>
+    <button class="opt-btn" onclick="answer(4,2,2)">C. El Traidor</button>
+    <button class="opt-btn" onclick="answer(4,3,2)">D. El Heraldo</button>
+    <div class="feedback" id="fb4">El Traidor puede cambiar de bando cuando quiera y sus intenciones siempre son ambiguas. El Guardián bloquea el paso, el Timador es cómico, y el Heraldo aporta información.</div>
+    <div class="nav-row"><span></span><button class="nav-btn" id="next4" onclick="goNext(5)" style="display:none;">Siguiente →</button></div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="q-card" id="q5">
+    <div class="q-num">Pregunta 6 de 10</div>
+    <div class="q-text">En los 3 actos, ¿qué ocurre en el "Falso Final"?</div>
+    <button class="opt-btn" onclick="answer(5,0,1)">A. El conflicto se resuelve definitivamente y la historia termina</button>
+    <button class="opt-btn" onclick="answer(5,1,1)">B. El personaje está a punto de conseguir su objetivo, pero hay alta tensión emocional y puede cambiar de camino</button>
+    <button class="opt-btn" onclick="answer(5,2,1)">C. Aparece un nuevo antagonista que reinicia la historia</button>
+    <button class="opt-btn" onclick="answer(5,3,1)">D. El héroe descubre la identidad del traidor</button>
+    <div class="feedback" id="fb5">El Falso Final tiene alta intensidad emocional: el personaje casi logra su objetivo pero algo lo desvía o parece que fracasó. En Shrek, esto ocurre cuando entrega a Fiona y se va solo a su pantano sintiéndose rechazado.</div>
+    <div class="nav-row"><span></span><button class="nav-btn" id="next5" onclick="goNext(6)" style="display:none;">Siguiente →</button></div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="q-card" id="q6">
+    <div class="q-num">Pregunta 7 de 10</div>
+    <div class="q-text">El "Punto de Giro 1" en el Nudo sirve para:</div>
+    <button class="opt-btn" onclick="answer(6,0,2)">A. Cerrar la subtrama y comenzar el desenlace</button>
+    <button class="opt-btn" onclick="answer(6,1,2)">B. Presentar el entorno y los personajes principales</button>
+    <button class="opt-btn" onclick="answer(6,2,2)">C. Hacer que el protagonista se enfrente al conflicto para solucionarlo</button>
+    <button class="opt-btn" onclick="answer(6,3,2)">D. Revelar el tema central de la historia</button>
+    <div class="feedback" id="fb6">El Punto de Giro 1 es el momento en que el protagonista decide enfrentarse al conflicto. En Shrek, es cuando acepta el trato con Lord Farquaad: ir a buscar a Fiona a cambio de recuperar su pantano.</div>
+    <div class="nav-row"><span></span><button class="nav-btn" id="next6" onclick="goNext(7)" style="display:none;">Siguiente →</button></div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="q-card" id="q7">
+    <div class="q-num">Pregunta 8 de 10</div>
+    <div class="q-text">¿Qué es el "Deus Ex Machina" y por qué hay que evitarlo?</div>
+    <button class="opt-btn" onclick="answer(7,0,0)">A. Un evento que resuelve el conflicto sin haber sido anticipado, destruyendo el clímax</button>
+    <button class="opt-btn" onclick="answer(7,1,0)">B. Un recurso que anticipa la resolución con indicios previos</button>
+    <button class="opt-btn" onclick="answer(7,2,0)">C. Un tipo de antagonista que aparece al final de la historia</button>
+    <button class="opt-btn" onclick="answer(7,3,0)">D. Una subtrama que refuerza el tema central</button>
+    <div class="feedback" id="fb7">El Deus Ex Machina es un evento que resuelve algo sin justificación previa. Destruye el clímax porque el jugador/espectador no puede anticiparlo ni creerlo. Ejemplos: "todo fue un sueño", águilas que aparecen de la nada.</div>
+    <div class="nav-row"><span></span><button class="nav-btn" id="next7" onclick="goNext(8)" style="display:none;">Siguiente →</button></div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="q-card" id="q8">
+    <div class="q-num">Pregunta 9 de 10</div>
+    <div class="q-text">¿Cuál de estos ejemplos describe correctamente un "Callback"?</div>
+    <button class="opt-btn" onclick="answer(8,0,3)">A. Un personaje que aparece de la nada y salva al héroe en el último momento</button>
+    <button class="opt-btn" onclick="answer(8,1,3)">B. Una explosión inesperada que interrumpe una escena tranquila</button>
+    <button class="opt-btn" onclick="answer(8,2,3)">C. El villano cambia de bando justo antes del clímax</button>
+    <button class="opt-btn" onclick="answer(8,3,3)">D. Mufasa le enseña a Simba a mirar las estrellas → Simba adulto habla con su padre en una crisis</button>
+    <div class="feedback" id="fb8">El Callback es cuando un evento ya ocurrido se repite en un contexto diferente, con mayor peso emocional. El ejemplo de Mufasa y Simba es el ejemplo clásico del material.</div>
+    <div class="nav-row"><span></span><button class="nav-btn" id="next8" onclick="goNext(9)" style="display:none;">Siguiente →</button></div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="q-card" id="q9">
+    <div class="q-num">Pregunta 10 de 10</div>
+    <div class="q-text">¿Cuál es la diferencia entre "Sorpresa" y "Suspenso" como recursos narrativos?</div>
+    <button class="opt-btn" onclick="answer(9,0,1)">A. La sorpresa construye tensión lenta, el suspenso es instantáneo</button>
+    <button class="opt-btn" onclick="answer(9,1,1)">B. La sorpresa es un evento repentino; el suspenso ralentiza el resultado generando incertidumbre</button>
+    <button class="opt-btn" onclick="answer(9,2,1)">C. Son exactamente lo mismo, solo cambia el nombre</button>
+    <button class="opt-btn" onclick="answer(9,3,1)">D. El suspenso siempre termina en resultado positivo, la sorpresa en negativo</button>
+    <div class="feedback" id="fb9">La sorpresa = el evento sucede de golpe. El suspenso = se ralentiza el resultado (¿explotará la bomba o no?). Combinados forman "suspenso + sorpresa": el resultado se demora Y termina siendo inesperado.</div>
+    <div class="nav-row"><span></span><button class="nav-btn" id="next9" onclick="showScore();" style="display:none;">Ver resultado →</button></div>
+  </div>
+
+  <!-- Score -->
+  <div class="score-card" id="score-card">
+    <div class="score-big" id="score-num"></div>
+    <div class="score-label">de 10 preguntas correctas</div>
+    <div class="score-msg" id="score-msg"></div>
+    <button onclick="restart()" style="margin-bottom: 8px;">Reiniciar quiz</button>
+    <br>
+    <button onclick="sendPrompt('Explicame más en detalle los conceptos que más me cuestan del examen de Desarrollo de Videojuegos')">Repasar lo que me costó ↗</button>
+  </div>
+</div>
+
+<script>
+var score = 0;
+var answered = new Array(10).fill(false);
+
+function answer(q, opt, correct) {
+  if (answered[q]) return;
+  answered[q] = true;
+  var btns = document.querySelectorAll('#q' + q + ' .opt-btn');
+  var fb = document.getElementById('fb' + q);
+  btns.forEach(function(b, i) { b.disabled = true; });
+  if (opt === correct) {
+    btns[opt].classList.add('correct');
+    fb.classList.add('ok', 'show');
+    fb.innerHTML = '✓ Correcto. ' + fb.innerHTML;
+    score++;
+  } else {
+    btns[opt].classList.add('wrong');
+    btns[correct].classList.add('reveal');
+    fb.classList.add('fail', 'show');
+    fb.innerHTML = '✗ Incorrecto. ' + fb.innerHTML;
+  }
+  var nextBtn = document.getElementById('next' + q);
+  if (nextBtn) nextBtn.style.display = 'inline-block';
+  updateProgress(q + 1);
+}
+
+function goNext(next) {
+  document.getElementById('q' + (next - 1)).classList.remove('active');
+  document.getElementById('q' + next).classList.add('active');
+  document.getElementById('q-counter').textContent = 'Pregunta ' + (next + 1) + ' de 10';
+}
+
+function updateProgress(done) {
+  document.getElementById('pbar').style.width = (done * 10) + '%';
+}
+
+function showScore() {
+  document.getElementById('q9').classList.remove('active');
+  var card = document.getElementById('score-card');
+  card.style.display = 'block';
+  document.getElementById('score-num').textContent = score + '/10';
+  var msgs = [
+    'Seguí repasando el temario, ¡podés mejorarlo!',
+    '¡Bien! Tenés una buena base. Repasá los que fallaste.',
+    '¡Muy bien! Estás listo para el examen. Mucho éxito mañana.'
+  ];
+  var idx = score <= 4 ? 0 : score <= 7 ? 1 : 2;
+  document.getElementById('score-msg').textContent = msgs[idx];
+  var colors = ['#A32D2D','#854F0B','#3B6D11'];
+  document.getElementById('score-num').style.color = colors[idx];
+}
+
+function restart() {
+  score = 0;
+  answered = new Array(10).fill(false);
+  document.getElementById('score-card').style.display = 'none';
+  document.querySelectorAll('.q-card').forEach(function(c){ c.classList.remove('active'); });
+  document.querySelectorAll('.opt-btn').forEach(function(b){
+    b.disabled = false;
+    b.classList.remove('correct','wrong','reveal');
+  });
+  document.querySelectorAll('.feedback').forEach(function(f){
+    f.classList.remove('show','ok','fail');
+  });
+  document.querySelectorAll('[id^="next"]').forEach(function(n){ n.style.display='none'; });
+  document.getElementById('q0').classList.add('active');
+  document.getElementById('pbar').style.width = '0%';
+  document.getElementById('q-counter').textContent = 'Pregunta 1 de 10';
+}
+
+document.getElementById('q-counter').textContent = 'Pregunta 1 de 10';
+</script>
